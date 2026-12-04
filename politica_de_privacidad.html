@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Política de Privacidad — Biblia + CBA</title>
-  <meta name="description" content="Política de privacidad de la app Biblia + CBA." />
+  <meta name="description" content="Política de privacidad de la app Biblia + CBA: qué datos usa, dónde se guardan y cómo controlarlos." />
   <style>
     :root {
       --bg: #0f172a;
@@ -21,17 +21,23 @@
       background: linear-gradient(180deg, #0b1222 0%, var(--bg) 60%);
       color: var(--text); line-height: 1.6;
     }
-    .wrap { max-width: 980px; margin: auto; padding: 24px }
+    .wrap { max-width: 980px; margin: auto; padding: 24px 16px }
     header { text-align: center; padding: 28px 12px 8px; }
     h1 { font-size: clamp(28px, 4.5vw, 40px); margin: 0 0 8px }
     .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #0b192f; color: var(--brand); border: 1px solid #1f2a44 }
     .card { background: var(--card); border: 1px solid var(--outline); border-radius: 16px; padding: 18px; box-shadow: 0 6px 24px rgba(0,0,0,.25) }
-    h2 { margin: 0 0 12px; font-size: 22px }
-    p, li { margin: 12px 0 }
-    a { color: var(--brand); text-decoration: none }
+    h2 { margin: 28px 0 12px; font-size: 22px }
+    h2:first-child { margin-top: 0 }
+    p, li { margin: 10px 0 }
+    a { color: var(--brand); text-decoration: none; overflow-wrap: anywhere }
     a:hover { text-decoration: underline }
     .small { color: var(--muted); font-size: 14px }
     ul { padding-left: 20px }
+    .highlight { border-left: 3px solid var(--ok); background: #0d1f17; padding: 10px 14px; border-radius: 8px }
+    nav.toc { margin: 18px 0 }
+    nav.toc ol { columns: 2; column-gap: 24px; padding-left: 20px; margin: 0 }
+    nav.toc li { margin: 4px 0 }
+    @media (max-width: 600px) { nav.toc ol { columns: 1 } }
     footer { opacity: .8; text-align: center; margin: 28px 0 6px; font-size: 14px }
   </style>
 </head>
@@ -40,38 +46,85 @@
     <header>
       <span class="badge">Política de Privacidad</span>
       <h1>Biblia + CBA</h1>
-      <p class="small">Privacidad y tratamiento de datos</p>
+      <p class="small">Privacidad y tratamiento de datos · Última actualización: 3 de diciembre de 2026</p>
     </header>
 
     <div class="card">
-      <h2>Resumen</h2>
-      <p>“Biblia + CBA” no recopila, almacena ni vende datos personales identificables de los usuarios desde la app. No solicitamos nombre, correo, teléfono ni datos financieros.</p>
+      <h2 id="resumen">Resumen</h2>
+      <p class="highlight">“Biblia + CBA” no vende tus datos ni tiene servidores propios donde se guarde tu información. Tus notas, resaltados, listas, planes y ajustes se guardan <strong>en tu dispositivo</strong> y, solo si tú lo activas, en <strong>tu propio Google Drive</strong>. No pedimos nombre, teléfono ni datos financieros, y no necesitas crear una cuenta para usar la app.</p>
 
-      <h2>Servicios de terceros</h2>
-      <p>La app integra servicios de terceros que pueden procesar datos técnicos del dispositivo con fines de anuncios, analítica o gestión de compras:</p>
+      <nav class="toc" aria-label="Contenido">
+        <ol>
+          <li><a href="#datos-dispositivo">Datos guardados en tu dispositivo</a></li>
+          <li><a href="#copia-drive">Copia de seguridad en Google Drive</a></li>
+          <li><a href="#terceros">Servicios de terceros</a></li>
+          <li><a href="#publicidad">Publicidad y seguimiento</a></li>
+          <li><a href="#compras">Compras dentro de la app</a></li>
+          <li><a href="#control">Tus opciones y cómo borrar tus datos</a></li>
+          <li><a href="#menores">Menores de edad</a></li>
+          <li><a href="#cambios">Cambios y contacto</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="datos-dispositivo">1. Datos guardados en tu dispositivo</h2>
+      <p>Para que la app funcione, guarda en tu teléfono o tableta:</p>
       <ul>
-        <li><strong>Google AdMob</strong> (anuncios). Política: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
-        <li><strong>RevenueCat</strong> (suscripciones y compras). Política: <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
-        <li><strong>Firebase Remote Config</strong> (configuración remota, sin identificación personal). Política: <a href="https://firebase.google.com/support/privacy?hl=es" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+        <li>Notas, resaltados y listas de versículos que crees.</li>
+        <li>Planes de lectura, capítulos marcados como leídos y tu progreso.</li>
+        <li>Ajustes de lectura y de audio (tema, tamaño de letra, voz, etc.).</li>
       </ul>
-      <p>Estos servicios pueden recibir información como identificadores de dispositivo, IP aproximada, modelo, sistema operativo, país/idioma y eventos de uso técnicos. El tratamiento se realiza bajo sus propias políticas.</p>
+      <p>Esta información no se envía a nosotros. Si desinstalas la app, se borra de tu dispositivo, salvo que tengas una copia de seguridad en Google Drive.</p>
 
-      <h2>Publicidad y seguimiento (iOS)</h2>
-      <p>En iOS podemos solicitarte autorización mediante App Tracking Transparency (ATT) para mejorar la relevancia de anuncios. Puedes cambiar tu decisión en <em>Ajustes &gt; Privacidad y seguridad &gt; Rastreo</em>. Rechazar esta autorización no impide el uso de la app.</p>
+      <h2 id="copia-drive">2. Copia de seguridad en Google Drive (opcional)</h2>
+      <p>Puedes activar la copia de seguridad para recuperar tus datos si cambias o pierdes el teléfono. Funciona así:</p>
+      <ul>
+        <li><strong>Es opcional.</strong> Solo se activa si tocas “Conectar con Google” en la pantalla “Copia de seguridad”.</li>
+        <li><strong>Qué se guarda:</strong> los datos de la sección anterior (notas, resaltados, listas, planes, capítulos leídos y ajustes). No se guardan datos de compras ni de anuncios.</li>
+        <li><strong>Dónde se guarda:</strong> en una carpeta privada de la app dentro de <strong>tu propio Google Drive</strong> (permiso <code>drive.appdata</code>). Esa carpeta no aparece entre tus archivos y ninguna otra app puede leerla. Ocupa normalmente menos de 1 MB de tu espacio.</li>
+        <li><strong>A qué NO accede la app:</strong> no puede ver, abrir, modificar ni borrar tus fotos, documentos ni ningún otro archivo de tu Drive.</li>
+        <li><strong>Tu correo de Google:</strong> la app lo recibe solo para mostrarte con qué cuenta estás conectado. Se guarda únicamente en tu dispositivo; no lo enviamos ni lo guardamos en ningún otro lugar.</li>
+        <li><strong>Nosotros no tenemos acceso</strong> a tu copia: el archivo va directamente de tu dispositivo a tu Google Drive.</li>
+        <li><strong>Frecuencia:</strong> la app actualiza la copia como máximo una vez al día, y solo si hubo cambios.</li>
+      </ul>
+      <p>El uso que hace la app de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de datos de usuario de los servicios de las API de Google</a>, incluidos los requisitos de uso limitado. No usamos esos datos para publicidad, no los vendemos ni los compartimos con terceros, y nadie los lee.</p>
 
-      <h2>Compras dentro de la app</h2>
-      <p>Las compras y suscripciones son gestionadas por Apple App Store a través de RevenueCat. No accedemos a datos de tarjetas. Puedes gestionar o cancelar tu suscripción en cualquier momento desde tu Apple ID: <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">apps.apple.com/account/subscriptions</a>.</p>
+      <h2 id="terceros">3. Servicios de terceros</h2>
+      <p>La app integra estos servicios, que pueden procesar datos técnicos del dispositivo según sus propias políticas:</p>
+      <ul>
+        <li><strong>Google AdMob</strong> (anuncios en la versión gratuita). Política: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+        <li><strong>RevenueCat</strong> (suscripciones y compras). Política: <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
+        <li><strong>Firebase Remote Config</strong> (configuración remota de la app, sin identificarte). Política: <a href="https://firebase.google.com/support/privacy?hl=es" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+        <li><strong>Google Drive</strong> (solo si activas la copia de seguridad; ver sección 2). Política: <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+      </ul>
+      <p>Estos servicios pueden recibir información como identificadores de dispositivo, IP aproximada, modelo, sistema operativo, país o idioma y eventos técnicos de uso. Ninguno recibe tus notas, resaltados ni listas.</p>
 
-      <h2>Conservación</h2>
-      <p>No almacenamos datos personales en nuestros servidores. Los terceros mencionados conservan información conforme a sus políticas.</p>
+      <h2 id="publicidad">4. Publicidad y seguimiento</h2>
+      <p>En iOS podemos pedirte permiso mediante App Tracking Transparency (ATT) para mostrar anuncios más relevantes. Puedes cambiar tu decisión en <em>Ajustes &gt; Privacidad y seguridad &gt; Rastreo</em>. En Android puedes restablecer o eliminar tu ID de publicidad en <em>Ajustes &gt; Google &gt; Anuncios</em> (o <em>Ajustes &gt; Privacidad &gt; Anuncios</em>, según el dispositivo). Rechazar el seguimiento no impide usar la app. Con la versión Premium no se muestran anuncios.</p>
 
-      <h2>Cambios a esta política</h2>
-      <p>Podemos actualizar esta política para reflejar cambios legales o de la app. Publicaremos la versión vigente en esta misma página.</p>
+      <h2 id="compras">5. Compras dentro de la app</h2>
+      <p>Las compras y suscripciones las gestionan Apple App Store o Google Play, a través de RevenueCat. No vemos ni guardamos datos de tarjetas. Puedes gestionar o cancelar tu suscripción en cualquier momento:</p>
+      <ul>
+        <li>iPhone / iPad: <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">apps.apple.com/account/subscriptions</a></li>
+        <li>Android: <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener">play.google.com/store/account/subscriptions</a></li>
+      </ul>
 
-      <h2>Contacto</h2>
+      <h2 id="control">6. Tus opciones y cómo borrar tus datos</h2>
+      <ul>
+        <li><strong>Desconectar Google Drive:</strong> en la app, <em>Copia de seguridad &gt; Desconectar cuenta</em>. La app deja de respaldar y se revoca su permiso.</li>
+        <li><strong>Quitar el acceso desde Google:</strong> en <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>, elige “Biblia + CBA” y quita el acceso.</li>
+        <li><strong>Borrar la copia de Drive:</strong> en Google Drive en la web, abre <em>Configuración &gt; Administrar apps</em>, busca “Biblia + CBA” y elige <em>Eliminar datos ocultos de la app</em>.</li>
+        <li><strong>Borrar los datos del dispositivo:</strong> desinstala la app o borra sus datos desde los ajustes del sistema.</li>
+      </ul>
+      <p>Como no guardamos tus datos en servidores propios, no tenemos una copia que podamos consultar ni borrar por ti. Si tienes dudas, escríbenos y te ayudamos.</p>
+
+      <h2 id="menores">7. Menores de edad</h2>
+      <p>La app no está dirigida específicamente a menores de 13 años y no recopilamos a sabiendas información personal de menores. La copia de seguridad requiere una cuenta de Google, que se rige por las condiciones de edad de Google.</p>
+
+      <h2 id="cambios">8. Cambios a esta política y contacto</h2>
+      <p>Podemos actualizar esta política para reflejar cambios legales o de la app. Publicaremos la versión vigente en esta misma página, con su fecha de actualización.</p>
       <p>Correo: <a href="mailto:adventistgo@gmail.com">adventistgo@gmail.com</a></p>
 
-      <p class="small">Última actualización: 02 de septiembre de 2025</p>
+      <p class="small">Última actualización: 3 de diciembre de 2026</p>
     </div>
 
     <footer>© <span id="y"></span> AdventistGo · Todos los derechos reservados</footer>
