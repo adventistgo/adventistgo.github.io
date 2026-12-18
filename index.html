@@ -1093,6 +1093,31 @@ section.spot { background-image: none; }
 .dev-win b, .dev-win b.s, .dev-ph span.a { background: var(--color-night-link); }
 .dev-win b.s { opacity: 1; }
 .dev-code { color: var(--color-night-link); border-color: var(--color-night-rule); }
+
+/* ── Editor de imágenes (nuevo en 1.2.0) ─────────────────────────────── */
+.imgs { overflow: hidden; }
+.img-pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--color-accent-soft); color: var(--color-accent-deep); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.02em; }
+.img-fan { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 2vw, 28px); margin: 0 auto var(--space-3xl); perspective: 1200px; }
+.img-fan img { width: clamp(92px, 25vw, 250px); height: auto; aspect-ratio: 9 / 16; border-radius: clamp(16px, 2.4vw, 28px); box-shadow: var(--shadow-device); object-fit: cover; background: var(--color-paper-2); transition: transform var(--dur-long) var(--ease-out); }
+.img-fan img:nth-child(1) { transform: rotate(-6deg) translateY(18px); }
+.img-fan img:nth-child(2) { transform: scale(1.08); z-index: 1; }
+.img-fan img:nth-child(3) { transform: rotate(6deg) translateY(18px); }
+@media (hover: hover) { .img-fan:hover img:nth-child(1) { transform: rotate(-9deg) translate(-10px, 12px); } .img-fan:hover img:nth-child(3) { transform: rotate(9deg) translate(10px, 12px); } }
+.img-grid { list-style: none; margin: 0 0 var(--space-3xl); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-md); }
+.img-card { background: var(--color-paper-2); border-radius: 22px; padding: var(--space-lg); display: grid; gap: var(--space-xs); align-content: start; }
+.img-card h3 { font-size: var(--text-lg); letter-spacing: -0.02em; }
+.img-card p { color: var(--color-muted); line-height: 1.5; }
+.img-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--color-accent-soft); color: var(--color-accent); margin-bottom: var(--space-xs); }
+.img-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.img-how { display: grid; justify-items: center; text-align: center; gap: var(--space-lg); }
+.img-how-h { font-size: var(--text-chapter); letter-spacing: -0.03em; }
+.img-steps { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--space-md); counter-reset: none; }
+.img-steps li { display: grid; gap: var(--space-sm); justify-items: center; padding: var(--space-lg) var(--space-md); border: 1px solid var(--color-rule); border-radius: 22px; }
+.img-steps p { line-height: 1.5; color: var(--color-ink-2); }
+.img-steps kbd { font: inherit; font-weight: 700; color: var(--color-ink); background: var(--color-paper-2); padding: 1px 8px; border-radius: 8px; }
+.img-n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 800; }
+.img-tip { color: var(--color-muted); max-width: 52ch; }
+@media (prefers-reduced-motion: reduce) { .img-fan img { transition: none; } }
 </style>
 
 <script type="application/ld+json">
@@ -1128,6 +1153,7 @@ section.spot { background-image: none; }
       <span data-i="appName">Biblia + CBA</span>
     </a>
     <nav class="nav-links" aria-label="Secciones">
+      <a href="#imagenes" data-i="navImg">Imágenes</a>
       <a href="#tutorial" data-i="navTour">Tutorial</a>
       <a href="#ayuda" data-i="navHelp">Ayuda</a>
       <a href="#servicios" class="nav-dev" data-i="navDev">Crea tu app</a>
@@ -1172,6 +1198,41 @@ section.spot { background-image: none; }
         <p class="verse-ref" id="verse-ref"></p>
         <div class="verse-cba" id="verse-cba" aria-hidden="true"></div>
         <p class="verse-then" id="verse-then"></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="imagenes" class="imgs">
+    <div class="container">
+      <div class="section-head">
+        <span class="img-pill" data-i="imgKick">Nuevo en la app</span>
+        <h2 data-i="imgH">Convierte un versículo en una imagen.</h2>
+        <p data-i="imgP"></p>
+      </div>
+      <div class="img-fan" aria-hidden="true">
+        <img data-sample="2" src="imagenes/es_2.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+        <img data-sample="1" src="imagenes/es_1.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+        <img data-sample="3" src="imagenes/es_3.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+      </div>
+      <ul class="img-grid">
+          <li class="img-card"><span class="img-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><h3 data-i="imgF1"></h3><p data-i="imgF1p"></p></li>
+          <li class="img-card"><span class="img-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L11 4h2l6 15"/><path d="M8 13h8"/></svg></span><h3 data-i="imgF2"></h3><p data-i="imgF2p"></p></li>
+          <li class="img-card"><span class="img-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></span><h3 data-i="imgF3"></h3><p data-i="imgF3p"></p></li>
+          <li class="img-card"><span class="img-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></span><h3 data-i="imgF4"></h3><p data-i="imgF4p"></p></li>
+          <li class="img-card"><span class="img-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg></span><h3 data-i="imgF5"></h3><p data-i="imgF5p"></p></li>
+          <li class="img-card"><span class="img-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg></span><h3 data-i="imgF6"></h3><p data-i="imgF6p"></p></li>
+      </ul>
+      <div class="img-how">
+        <h3 class="img-how-h" data-i="imgStepsH">Así de fácil.</h3>
+        <ol class="img-steps">
+          <li><span class="img-n">1</span><p data-i-html="imgS1"></p></li>
+          <li><span class="img-n">2</span><p data-i-html="imgS2"></p></li>
+          <li><span class="img-n">3</span><p data-i-html="imgS3"></p></li>
+          <li><span class="img-n">4</span><p data-i-html="imgS4"></p></li>
+        </ol>
+        <p class="img-tip" data-i="imgTip"></p>
+        <div class="stores" data-stores></div>
       </div>
     </div>
   </section>
@@ -1268,6 +1329,28 @@ const STORE = {
 
 const T = {
 es: {
+  navImg: "Imágenes",
+  imgKick: "Nuevo en la app",
+  imgH: "Convierte un versículo en una imagen.",
+  imgP: "Elige una plantilla, cambia la letra, los colores o la foto, y compártela en segundos.",
+  imgF1: "Plantillas listas",
+  imgF1p: "Más de 30 diseños para empezar con un toque, con el versículo que estás leyendo.",
+  imgF2: "Letras y colores",
+  imgF2p: "Más de 20 tipos de letra, paletas, degradados y colores a tu gusto. Destaca las palabras que quieras.",
+  imgF3: "Fotos gratuitas",
+  imgF3p: "Una galería de naturaleza, cielo, animales y más. O usa una foto tuya y acomódala como quieras.",
+  imgF4: "Carrusel y video",
+  imgF4p: "Reparte un pasaje largo en varias imágenes, o crea un video con las palabras apareciendo una a una.",
+  imgF5: "Comparte directo",
+  imgF5p: "A tus Historias de Instagram, a tu estado de WhatsApp o guárdala en tus fotos.",
+  imgF6: "Se guarda solo",
+  imgF6p: "Tus diseños quedan en «Mis diseños» para seguir editándolos o usarlos con otro versículo.",
+  imgStepsH: "Así de fácil.",
+  imgS1: "Toca uno o varios versículos y elige <kbd>Imagen</kbd>.",
+  imgS2: "Elige una plantilla o empieza en blanco.",
+  imgS3: "Cambia la letra, los colores o el fondo. Arrastra y pellizca para acomodar todo.",
+  imgS4: "Toca <kbd>Compartir</kbd> y elige Historia, WhatsApp o Guardar.",
+  imgTip: "¿Sin ideas? En el menú encontrarás «Imágenes para compartir», con versículos listos para cada ocasión.",
   htmlTitle: "Biblia + CBA: la Biblia con el Comentario Bíblico Adventista",
   appName: "Biblia + CBA", navTour: "Tutorial", navFeat: "Funciones", navHelp: "Ayuda", navDev: "Crea tu app", navDl: "Descargar gratis",
   heroH: 'La Biblia, con el <span class="mark">comentario</span> al lado.',
@@ -1353,6 +1436,8 @@ es: {
     ["La Biblia en 30 días", "La Biblia entera en un mes, a ritmo intenso.", 30]
   ],
   faq: [
+    ["¿Cómo creo una imagen con un versículo?", "Toca uno o varios versículos y elige «Imagen». Elige una plantilla, cambia lo que quieras y toca «Compartir» para enviarla a Instagram, WhatsApp o guardarla en tus fotos."],
+    ["¿Puedo usar mis propias fotos?", "Sí. Puedes elegir una foto de tu teléfono o una de la galería de fotos gratuitas, y moverla o acercarla hasta que quede como te gusta."],
     ["¿Es gratis?", "Sí. La app se mantiene con anuncios. Si prefieres no verlos, Premium los quita con una suscripción mensual."],
     ["¿Necesito crear una cuenta?", "No. Descargas la app y empiezas a leer. Tus notas, resaltados y listas se guardan en tu teléfono, sin registrarte."],
     ["¿Funciona en Android y en iPhone?", "Sí. Está disponible gratis en Google Play y en la App Store."],
@@ -1392,6 +1477,28 @@ es: {
   }
 },
 pt: {
+  navImg: "Imagens",
+  imgKick: "Novo no app",
+  imgH: "Transforme um versículo em imagem.",
+  imgP: "Escolha um modelo, mude a letra, as cores ou a foto e compartilhe em segundos.",
+  imgF1: "Modelos prontos",
+  imgF1p: "Mais de 30 designs para começar com um toque, com o versículo que você está lendo.",
+  imgF2: "Letras e cores",
+  imgF2p: "Mais de 20 tipos de letra, paletas, degradês e cores do seu jeito. Destaque as palavras que quiser.",
+  imgF3: "Fotos gratuitas",
+  imgF3p: "Uma galeria de natureza, céu, animais e mais. Ou use uma foto sua e posicione como quiser.",
+  imgF4: "Carrossel e vídeo",
+  imgF4p: "Divida uma passagem longa em várias imagens ou crie um vídeo com as palavras aparecendo uma a uma.",
+  imgF5: "Compartilhe direto",
+  imgF5p: "No seu Story do Instagram, no seu status do WhatsApp ou salve nas suas fotos.",
+  imgF6: "Salva sozinho",
+  imgF6p: "Seus designs ficam em «Meus designs» para continuar editando ou usar com outro versículo.",
+  imgStepsH: "Simples assim.",
+  imgS1: "Toque em um ou mais versículos e escolha <kbd>Imagem</kbd>.",
+  imgS2: "Escolha um modelo ou comece do zero.",
+  imgS3: "Mude a letra, as cores ou o fundo. Arraste e faça pinça para ajustar tudo.",
+  imgS4: "Toque em <kbd>Compartilhar</kbd> e escolha Story, WhatsApp ou Salvar.",
+  imgTip: "Sem ideias? No menu você encontra «Imagens para compartilhar», com versículos prontos para cada ocasião.",
   htmlTitle: "Bíblia + CBA: a Bíblia com o Comentário Bíblico Adventista",
   appName: "Bíblia + CBA", navTour: "Tutorial", navFeat: "Recursos", navHelp: "Ajuda", navDev: "Crie seu app", navDl: "Baixar grátis",
   heroH: 'A Bíblia, com o <span class="mark">comentário</span> ao lado.',
@@ -1477,6 +1584,8 @@ pt: {
     ["Bíblia em 30 dias", "Leia a Bíblia inteira em 30 dias, em um ritmo intensivo.", 30]
   ],
   faq: [
+    ["Como crio uma imagem com um versículo?", "Toque em um ou mais versículos e escolha «Imagem». Escolha um modelo, mude o que quiser e toque em «Compartilhar» para enviar ao Instagram, ao WhatsApp ou salvar nas suas fotos."],
+    ["Posso usar minhas próprias fotos?", "Sim. Escolha uma foto do seu celular ou da galeria de fotos gratuitas e mova ou aproxime até ficar do seu jeito."],
     ["É grátis?", "Sim. O app se mantém com anúncios. Se preferir não vê-los, o Premium remove os anúncios com uma assinatura mensal."],
     ["Preciso criar uma conta?", "Não. Você baixa o app e começa a ler. Suas notas, destaques e listas ficam salvos no seu celular, sem cadastro."],
     ["Funciona no Android e no iPhone?", "Sim. Está disponível grátis no Google Play e na App Store."],
@@ -1516,6 +1625,28 @@ pt: {
   }
 },
 en: {
+  navImg: "Images",
+  imgKick: "New in the app",
+  imgH: "Turn a verse into an image.",
+  imgP: "Pick a template, change the font, colors or photo, and share it in seconds.",
+  imgF1: "Ready-made templates",
+  imgF1p: "30+ designs to start with one tap, using the verse you are reading.",
+  imgF2: "Fonts and colors",
+  imgF2p: "20+ fonts, palettes, gradients and colors of your choice. Highlight the words you want.",
+  imgF3: "Free photos",
+  imgF3p: "A gallery of nature, sky, animals and more. Or use your own photo and position it as you like.",
+  imgF4: "Carousel and video",
+  imgF4p: "Split a long passage into several images, or create a video with the words appearing one by one.",
+  imgF5: "Share instantly",
+  imgF5p: "To your Instagram Stories, your WhatsApp status, or save it to your photos.",
+  imgF6: "Saves itself",
+  imgF6p: "Your designs stay in “My designs” so you can keep editing or reuse them with another verse.",
+  imgStepsH: "It's that easy.",
+  imgS1: "Tap one or more verses and choose <kbd>Image</kbd>.",
+  imgS2: "Pick a template or start from scratch.",
+  imgS3: "Change the font, colors or background. Drag and pinch to arrange everything.",
+  imgS4: "Tap <kbd>Share</kbd> and choose Story, WhatsApp or Save.",
+  imgTip: "Need inspiration? In the menu you'll find “Images to share”, with ready-made verses for every occasion.",
   htmlTitle: "Bible Adventist: the Bible with the SDA Bible Commentary",
   appName: "Bible Adventist", navTour: "Tutorial", navFeat: "Features", navHelp: "Help", navDev: "Build your app", navDl: "Download free",
   heroH: 'The Bible, with the <span class="mark">commentary</span> beside it.',
@@ -1601,6 +1732,8 @@ en: {
     ["Bible in 30 Days", "Read the entire Bible in 30 days, at an intensive pace.", 30]
   ],
   faq: [
+    ["How do I create an image with a verse?", "Tap one or more verses and choose “Image”. Pick a template, change anything you like and tap “Share” to send it to Instagram, WhatsApp or save it to your photos."],
+    ["Can I use my own photos?", "Yes. Choose a photo from your phone or from the free photo gallery, then move or zoom it until it looks just right."],
     ["Is it free?", "Yes. The app is supported by ads. If you would rather not see them, Premium removes them with a monthly subscription."],
     ["Do I need to create an account?", "No. Download the app and start reading. Your notes, highlights and lists are saved on your phone, no sign-up needed."],
     ["Does it work on Android and iPhone?", "Yes. It is available for free on Google Play and the App Store."],
@@ -1901,6 +2034,7 @@ function applyLang() {
   document.querySelectorAll("[data-i-html]").forEach(el => { const v = t[el.dataset.iHtml]; if (typeof v === "string") el.innerHTML = v; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.querySelectorAll("[data-icon]").forEach(img => { img.src = ICONS[lang]; });
+  document.querySelectorAll("[data-sample]").forEach(img => { img.src = `imagenes/${lang}_${img.dataset.sample}.jpg`; });
   const fav = document.querySelector('link[rel="icon"]'); if (fav) fav.href = ICONS[lang];
   const tch = document.querySelector('link[rel="apple-touch-icon"]'); if (tch) tch.href = ICONS[lang];
   renderStores(); renderFaq(); renderVerse(); renderSlider();
