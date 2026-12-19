@@ -1382,7 +1382,7 @@ es: {
       "Las referencias en azul te llevan al otro pasaje. Con <kbd>Colapsar CBA</kbd> los cierras todos."
     ]},
     { id: "mark", title: "Resaltar un versículo", steps: [
-      "Mantén presionado el <kbd>versículo 16</kbd> para marcarlo. Aquí basta con tocarlo.",
+      "Toca el <kbd>versículo 16</kbd> para marcarlo.",
       "Abajo aparece la barra de acciones. Toca <kbd>Resaltar</kbd>.",
       "Elige un color. Hay ocho.",
       "Listo. Desde la misma barra copias el texto con su referencia o lo guardas en una lista."
@@ -1530,7 +1530,7 @@ pt: {
       "As referências em azul levam à outra passagem. <kbd>Recolher CBA</kbd> fecha todos."
     ]},
     { id: "mark", title: "Destacar um versículo", steps: [
-      "Mantenha pressionado o <kbd>versículo 16</kbd> para marcá-lo. Aqui basta tocar.",
+      "Toque no <kbd>versículo 16</kbd> para marcá-lo.",
       "Embaixo aparece a barra de ações. Toque em <kbd>Destacar</kbd>.",
       "Escolha uma cor. São oito.",
       "Pronto. Pela mesma barra você copia o texto com a referência ou salva numa lista."
@@ -1678,7 +1678,7 @@ en: {
       "Blue references take you to that passage. <kbd>Collapse CBA</kbd> closes them all."
     ]},
     { id: "mark", title: "Highlight a verse", steps: [
-      "Press and hold <kbd>verse 16</kbd> to select it. Here a tap is enough.",
+      "Tap <kbd>verse 16</kbd> to select it.",
       "The action bar appears at the bottom. Tap <kbd>Highlight</kbd>.",
       "Pick a color. There are eight.",
       "Done. From the same bar you copy the text with its reference or save it to a list."
@@ -2237,7 +2237,7 @@ class Device {
     const bar = `<div class="d-top"><div class="d-row1"><span class="d-icon" aria-hidden="true">${ic("back")}</span><button class="d-icon" data-act="home" aria-label="home">${ic("home")}</button>
         <span class="grow"><button class="d-pill" data-act="book" data-k="title">${bookName}${ic("down")}</button><button class="d-pill" data-act="book" data-k="chap">${chap}${ic("down")}</button></span>
         <button class="d-icon" data-act="tts" aria-label="tts">${s.tts ? ic("stop") : ic("head")}</button><button class="d-icon" data-act="menu" aria-label="menu">${ic("menu")}</button></div>
-        <div class="d-row2"><button class="d-chip" data-act="selmode">${ic("sel", "sel")}${d.tools.select}</button><button class="d-chip" data-act="expall">${s.exp.size ? ic("fold") : ic("unfold")}${s.exp.size ? d.tools.collapse : d.tools.expand}</button><button class="d-chip" data-act="ver">${ic("book")}${d.version}${ic("down")}</button></div></div>`;
+        <div class="d-row2"><button class="d-chip" data-act="expall">${s.exp.size ? ic("fold") : ic("unfold")}${s.exp.size ? d.tools.collapse : d.tools.expand}</button><button class="d-chip" data-act="ver">${ic("book")}${d.version}${ic("down")}</button></div></div>`;
     const head = !isJn && d.genHead ? `<p class="d-head">${d.genHead}</p>` : "";
     const body = nums.map(v => this.verseHTML(v, isJn ? B.jn[v] : B.gen[v - 1], isJn ? B.comm[v] : null)).join("");
     let over = "";
@@ -2465,18 +2465,12 @@ $("cform").addEventListener("submit", e => {
 
 /* ================= tutorial: un video con capítulos ================= */
 const VT = {
-  es: { src: "videos/tutorial.mp4", poster: "videos/tutorial_poster.jpg", play: "Ver el tutorial", kick: "10 capítulos · 2:45 · toca uno para ir directo", chapters: [
-    [0, "Bienvenida"], [6.4, "Elegir un libro"], [11.9, "El comentario CBA"], [39.8, "Resaltar, notas, listas y copiar"],
-    [63.4, "Ir rápido a un pasaje"], [86.4, "Buscar una palabra"], [101.8, "Escuchar el capítulo"], [118.6, "Cambiar de versión"],
-    [129.6, "Plan de lectura"], [146.4, "Configuración"], [160.0, "Descárgala"]] },
-  pt: { src: "videos/tutorial_pt.mp4", dur: 197.4, poster: "videos/tutorial_pt_poster.jpg", play: "Ver o tutorial", kick: "10 capítulos · 3:17 · toque em um para ir direto", chapters: [
-    [0, "Boas-vindas"], [12.2, "Escolher um livro"], [20.2, "O comentário CBA"], [53.1, "Destacar, notas, listas e copiar"],
-    [80.6, "Ir rápido a uma passagem"], [104.4, "Pesquisar uma palavra"], [122.9, "Ouvir o capítulo"], [140.7, "Mudar de versão"],
-    [152.5, "Plano de leitura"], [172.2, "Configurações"], [185.6, "Baixe o app"]] },
-  en: { src: "videos/tutorial_en.mp4", dur: 177.1, poster: "videos/tutorial_en_poster.jpg", play: "Watch the tutorial", kick: "10 chapters · 2:57 · tap one to jump straight to it", chapters: [
-    [0, "Welcome"], [13.4, "Choose a book"], [22.0, "The SDA commentary"], [51.0, "Highlights, notes, lists and copying"],
-    [74.8, "Jump to a passage"], [96.4, "Search for a word"], [112.2, "Listen to the chapter"], [127.0, "Switch versions"],
-    [138.0, "Reading plan"], [154.9, "Settings"], [165.7, "Download it"]] }
+  es: { src: "videos/tutorial.mp4", dur: 233.03, poster: "videos/tutorial_poster.jpg", play: "Ver el tutorial", kick: "12 capítulos · 3:53 · toca uno para ir directo", chapters: [
+    [0.0, "Bienvenida"], [6.4, "Elegir un libro"], [11.9, "El comentario CBA"], [39.8, "Resaltar, notas, listas y copiar"], [72.3, "Seleccionar texto"], [102.4, "Crear imágenes"], [130.9, "Ir rápido a un pasaje"], [153.9, "Buscar una palabra"], [169.3, "Escuchar el capítulo"], [186.1, "Cambiar de versión"], [197.1, "Plan de lectura"], [213.9, "Configuración"], [227.5, "Descárgala"]] },
+  pt: { src: "videos/tutorial_pt.mp4", dur: 256.07, poster: "videos/tutorial_pt_poster.jpg", play: "Ver o tutorial", kick: "12 capítulos · 4:16 · toque em um para ir direto", chapters: [
+    [0.0, "Boas-vindas"], [12.2, "Escolher um livro"], [20.2, "O comentário CBA"], [53.1, "Destacar, notas, listas e copiar"], [85.9, "Selecionar texto"], [110.7, "Criar imagens"], [139.3, "Ir rápido a uma passagem"], [163.1, "Pesquisar uma palavra"], [181.6, "Ouvir o capítulo"], [199.4, "Mudar de versão"], [211.2, "Plano de leitura"], [230.9, "Configurações"], [244.3, "Baixe o app"]] },
+  en: { src: "videos/tutorial_en.mp4", dur: 239.1, poster: "videos/tutorial_en_poster.jpg", play: "Watch the tutorial", kick: "12 chapters · 3:59 · tap one to jump straight to it", chapters: [
+    [0.0, "Welcome"], [13.4, "Choose a book"], [22.0, "The SDA commentary"], [51.0, "Highlights, notes, lists and copying"], [83.5, "Select text"], [108.2, "Create images"], [136.8, "Jump to a passage"], [158.4, "Search for a word"], [174.2, "Listen to the chapter"], [189.0, "Switch versions"], [200.0, "Reading plan"], [216.9, "Settings"], [227.7, "Download it"]] }
 };
 const vt = {
   v: $("vt-video"), list: $("vt-chapters"), cur: -1, lang: null,
